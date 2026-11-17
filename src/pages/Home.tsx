@@ -1,12 +1,14 @@
 import { Suspense, lazy, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, type Variants } from 'framer-motion'
-import { ArrowRight, BookOpenCheck, ExternalLink, FlaskConical, GraduationCap } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, FlaskConical, GraduationCap } from 'lucide-react'
 import { projects } from '../data/projects'
 import { categories } from '../data/categories'
 import { datasheets } from '../data/datasheets'
 import { HERO_BENCHES } from '../data/benches'
+import { furtherLabs, warmupLabs } from '../data/relatedLabs'
 import { ProjectCard } from '../components/ProjectCard'
+import { LabCard } from '../components/LabCard'
 import { CategoryIcon } from '../components/CategoryIcon'
 import { Reveal } from '../components/Reveal'
 
@@ -141,14 +143,14 @@ export function Home() {
         </div>
       </section>
 
-      {/* Warm-up path for beginners */}
-      <section className="mx-auto max-w-7xl px-4 pt-8" aria-label="Beginner warm-up path">
+      {/* Warm-up path for beginners, plus companion labs */}
+      <section id="warmup" className="mx-auto max-w-7xl px-4 pt-8" aria-labelledby="warmup-heading">
         <div className="flex items-start gap-3">
           <span className="shrink-0 rounded-lg bg-palegreen p-2.5 text-leaf dark:bg-fern dark:text-leafbright">
             <GraduationCap className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="font-display text-2xl font-bold text-ink dark:text-foam">
+            <h2 id="warmup-heading" className="font-display text-2xl font-bold text-ink dark:text-foam">
               New to hardware? Warm up first
             </h2>
             <p className="mt-0.5 max-w-3xl text-sm leading-relaxed text-fog dark:text-mist">
@@ -158,103 +160,30 @@ export function Home() {
             </p>
           </div>
         </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <a
-            href="https://electronics-101-six.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-xl border border-line bg-card p-5 transition-colors hover:border-amber/60 dark:border-edge dark:bg-moss dark:hover:border-amberbright/50"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-pine px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-foam uppercase dark:bg-foam dark:text-pine">
-                Step 1 · Start here
-              </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-fog transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-mist" />
-            </div>
-            <h3 className="font-display mt-3 text-2xl font-bold text-ink dark:text-foam">
-              Electronics 101
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-fog dark:text-mist">
-              Resistors, Ohm&apos;s law, breadboards and circuit maths in hands-on 3D lessons.
-              Start here if volts, amps and ohms still feel fuzzy.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-amber px-4 py-2 text-sm font-semibold text-white transition group-hover:brightness-90">
-              Open Electronics 101
-            </span>
-          </a>
-          <a
-            href="https://learn-arduino-red.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-xl border border-line bg-card p-5 transition-colors hover:border-leaf/60 dark:border-edge dark:bg-moss dark:hover:border-leafbright/50"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-linelight px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-fog uppercase dark:bg-mosslight dark:text-mist">
-                Step 2 · Blink and sense
-              </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-fog transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-mist" />
-            </div>
-            <h3 className="font-display mt-3 text-2xl font-bold text-ink dark:text-foam">
-              Learn Arduino
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-fog dark:text-mist">
-              LEDs, buttons, sensors, motors and servos on a 3D Uno, with guided lessons and a
-              built-in simulator. The fastest way to get ready for Uno-based guides.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-leaf px-4 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-leafdeep">
-              Open Learn Arduino
-            </span>
-          </a>
-          <a
-            href="https://learn-esp32.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-xl border border-line bg-card p-5 transition-colors hover:border-signal/60 dark:border-edge dark:bg-moss dark:hover:border-signal/70"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-linelight px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-fog uppercase dark:bg-mosslight dark:text-mist">
-                Step 3 · Go wireless
-              </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-fog transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-mist" />
-            </div>
-            <h3 className="font-display mt-3 text-2xl font-bold text-ink dark:text-foam">
-              Learn ESP32
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-fog dark:text-mist">
-              Wi-Fi, Bluetooth and bigger IoT builds on the ESP32, with pinout and schematic
-              reference. Do this after Arduino — or start here if your guide uses an ESP32 or
-              NodeMCU board.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-signal px-4 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-signaldeep">
-              Open Learn ESP32
-            </span>
-          </a>
-          <a
-            href="https://protocol-explorer-alpha.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-xl border border-line bg-card p-5 transition-colors hover:border-clay/60 dark:border-edge dark:bg-moss dark:hover:border-claybright/50"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="rounded-full bg-linelight px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-fog uppercase dark:bg-mosslight dark:text-mist">
-                Step 4 · Speak IoT
-              </span>
-              <ExternalLink className="h-4 w-4 shrink-0 text-fog transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-mist" />
-            </div>
-            <h3 className="font-display mt-3 text-2xl font-bold text-ink dark:text-foam">
-              Protocol Explorer
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-fog dark:text-mist">
-              How the internet actually works — packets, HTTP, MQTT and the protocols your IoT
-              builds speak. Do this before the cloud-connected guides.
-            </p>
-            <span className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-clay px-4 py-2 text-sm font-semibold text-white transition group-hover:brightness-90">
-              Open Protocol Explorer
-            </span>
-          </a>
-        </div>
+        <ul className="mt-4 grid list-none gap-3 p-0 md:grid-cols-2">
+          {warmupLabs.map((lab) => (
+            <li key={lab.id} className="h-full">
+              <LabCard lab={lab} />
+            </li>
+          ))}
+        </ul>
+
+        <h3 id="further-labs" className="font-display mt-8 text-xl font-bold text-ink dark:text-foam">
+          Go further
+        </h3>
+        <p className="mt-0.5 max-w-3xl text-sm leading-relaxed text-fog dark:text-mist">
+          Companion labs from the same author — assemble a four-wheel robot car in 3D, or work
+          through an interactive system design course.
+        </p>
+        <ul className="mt-4 grid list-none gap-3 p-0 md:grid-cols-2">
+          {furtherLabs.map((lab) => (
+            <li key={lab.id} className="h-full">
+              <LabCard lab={lab} />
+            </li>
+          ))}
+        </ul>
         <p className="mt-2.5 text-xs text-fog dark:text-mist">
-          All four sites are free and open in a new tab · Made by Dilum Sanjaya
+          These sites are free and open in a new tab · Made by Dilum Sanjaya
         </p>
       </section>
 
