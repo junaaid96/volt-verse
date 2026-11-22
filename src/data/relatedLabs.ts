@@ -90,4 +90,15 @@ export const furtherLabs: RelatedLab[] = [
     accent: 'spruce',
     // Hash-router root (#/) is the same app entry as / — no separate deep link.
   },
+  {
+    id: 'algo-lab',
+    title: 'Algo Lab',
+    subtitle: 'Data structures and algorithms, step by step',
+    description:
+      'Learn data structures and algorithms in 86 short lessons. Each one is a step-by-step walkthrough with an isometric diagram that moves as you go.',
+    href: 'https://byte-sized-algorithms.vercel.app/',
+    badge: 'Algorithms',
+    tags: ['86 lessons', 'Data structures', 'Animated diagrams'],
+    accent: 'signal',
+  },
 ]
