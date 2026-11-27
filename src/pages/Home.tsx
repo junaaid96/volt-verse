@@ -172,10 +172,11 @@ export function Home() {
           Go further
         </h3>
         <p className="mt-0.5 max-w-3xl text-sm leading-relaxed text-fog dark:text-mist">
-          Companion labs from the same author — assemble a four-wheel robot car in 3D, work
-          through an interactive system design course, or learn algorithms step by step.
+          Companion labs from the same author — assemble a four-wheel robot car in 3D, see how
+          the wiring in your home works, learn algorithms step by step, or work through an
+          interactive system design course.
         </p>
-        <ul className="mt-4 grid list-none gap-3 p-0 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid list-none gap-3 p-0 md:grid-cols-2">
           {furtherLabs.map((lab) => (
             <li key={lab.id} className="h-full">
               <LabCard lab={lab} />

@@ -101,4 +101,15 @@ export const furtherLabs: RelatedLab[] = [
     tags: ['86 lessons', 'Data structures', 'Animated diagrams'],
     accent: 'signal',
   },
+  {
+    id: 'how-its-wired',
+    title: 'How It’s Wired',
+    subtitle: 'The power in your home, explained in 3D',
+    description:
+      'Interactive 3D lessons on the electricity in your home — wiring a plug, house circuits, switches and dimmers, solar panels, the distribution board, fuses, RCDs and earthing. Switch each circuit on, make it go wrong and watch what keeps you safe.',
+    href: 'https://how-its-wired.vercel.app/',
+    badge: 'Home wiring',
+    tags: ['3D lessons', 'Mains safety', 'Circuits'],
+    accent: 'amber',
+  },
 ]
